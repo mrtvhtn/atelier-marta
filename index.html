@@ -73,3 +73,23 @@ var BOOKS=[
     g:{fr:'Philosophie & Harmonie • Édition Helvétique',he:'פילוסופיה והרמוניה • מהדורה שווייצרית',it:'Filosofia & Armonia • Edizione Elvetica',en:'Philosophy & Harmony • Helvetic Edition',ru:'Философия гармонии • Швейцарская тетрадь'},
     d:{fr:'Réflexions multilingues sur la précision, la paix intérieure, les Alpes et la culture européenne du dialogue.',he:'הרהורים רב-לשוניים על דיוק, שלווה פנימית, הרי האלפים ותרבות הדיאלוג האירופית.',it:'Riflessioni multilingue sulla precisione, la pace interiore, le Alpi e la cultura europea del dialogo.',en:'Multilingual reflections on precision, inner peace, the Alps and European culture of dialogue.',ru:'Многоязычные размышления о точности, внутренней тишине, Альпах и европейской культуре диалога.'}}
 ];
+var qBook=new URLSearchParams(window.location.search).get('book');
+if(qBook){var found=BOOKS.filter(function(b){return b.id===qBook&&b.ready;})[0];if(found){ACTIVE=found;}}
+function copyLink(b){var u=window.location.origin+window.location.pathname+'?book='+b.id;if(navigator.clipboard)navigator.clipboard.writeText(u);alert(UI[LANG].copied+u);}
+function render(){var app=document.getElementById('app'),U=UI[LANG];app.textContent='';document.body.dir=(LANG==='he'?'rtl':'ltr');
+if(ACTIVE){var rd=el('div','reader'),rb=el('div','rbar');rb.appendChild(el('span','','📖 '+ACTIVE.t[LANG],'color:#f7d78b;font-size:13.5px'));if(!qBook){var bk=el('button','pill',U.back);bk.onclick=function(){ACTIVE=null;render();};rb.appendChild(bk);}rd.appendChild(rb);var ifr=document.createElement('iframe');ifr.src=ACTIVE.url;rd.appendChild(ifr);app.appendChild(rd);return;}
+var top=el('div','top');top.appendChild(el('span','','ATELIER DE MARTA • SALON PRIVÉ','font-size:12px;color:#c59b48;letter-spacing:1.4px'));
+var sw=el('div','','','display:flex;gap:5px;flex-wrap:wrap');
+[['fr','FR'],['he','HE • עברית'],['it','IT'],['en','EN'],['ru','RU']].forEach(function(item){var b=el('button','pill'+(LANG===item[0]?' on':''),item[1]);b.onclick=function(){LANG=item[0];render();};sw.appendChild(b);});
+top.appendChild(sw);app.appendChild(top);
+if(!UNLOCKED){var g=el('div','gate');g.appendChild(el('div','crest',U.gateSub));g.appendChild(el('h1','','Atelier de Marta','font-size:26px'));g.appendChild(el('p','',U.gateTxt,'font-size:14px;color:#d6cbb8;line-height:1.6'));var fm=el('form','','','margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap');fm.onsubmit=function(e){e.preventDefault();var v=document.getElementById('kp').value.trim().toUpperCase();if(v===PASS){UNLOCKED=true;render();}else{document.getElementById('kerr').textContent=U.err;}};var ip=el('input');ip.id='kp';ip.type='password';ip.placeholder='••••••••';ip.style.cssText='padding:10px 14px;border-radius:14px;border:1px solid #c59b48;background:#090e17;color:#f7d78b;font-family:Georgia,serif;text-align:center;letter-spacing:2px';var bt=el('button','btn',U.enter);bt.type='submit';fm.appendChild(ip);fm.appendChild(bt);g.appendChild(fm);var er=el('div','','','color:#f87171;font-size:12.5px;margin-top:8px');er.id='kerr';g.appendChild(er);app.appendChild(g);return;}
+app.appendChild(el('div','crest',U.crest));app.appendChild(el('h1','',U.h1));app.appendChild(el('p','lead',U.lead));
+var sh=el('div','shelf');
+BOOKS.forEach(function(b){var card=el('div','book'),topb=el('div');topb.appendChild(el('div','tag',b.g[LANG]));topb.appendChild(el('h2','btitle',b.t[LANG]));topb.appendChild(el('p','bdesc',b.d[LANG]));card.appendChild(topb);var act=el('div','','','display:flex;gap:8px;flex-wrap:wrap');if(b.ready){var ob=el('button','btn',U.open);ob.onclick=function(){ACTIVE=b;render();};var cb=el('button','pill',U.link);cb.onclick=function(){copyLink(b);};act.appendChild(ob);act.appendChild(cb);}else{act.appendChild(el('span','pill',U.soon,'opacity:.75;cursor:default'));}card.appendChild(act);sh.appendChild(card);});
+app.appendChild(sh);
+var mn=el('div','manifesto');mn.appendChild(el('b','',U.mHead,'color:#f7d78b'));mn.appendChild(el('span','',U.mBody));app.appendChild(mn);
+}
+render();
+</script>
+</body>
+</html>
