@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Atelier de Marta • Bibliothèque Vivante</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#1a2639,#090e17 82%);color:#f4ede0;font-family:Georgia,serif;min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(212,175,95,.3);padding-bottom:12px;margin-bottom:22px;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(212,175,95,.14);border:1px solid #c59b48;color:#f7d78b;padding:6px 13px;border-radius:20px;font-size:12.5px;cursor:pointer;font-family:Georgia,serif;text-decoration:none;display:inline-block}
+.pill.on{background:#c59b48;color:#0b1220;font-weight:bold}
+.crest{text-align:center;color:#c59b48;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;margin-bottom:6px}
+h1{text-align:center;color:#f7d78b;font-weight:normal;font-size:30px;margin:4px 0 8px;letter-spacing:.5px}
+.lead{text-align:center;max-width:640px;margin:0 auto 24px;color:#d6cbb8;font-size:15.5px;line-height:1.65}
+.gate{max-width:460px;margin:30px auto;background:rgba(16,24,40,.9);border:1.5px solid #c59b48;border-radius:20px;padding:24px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.shelf{grid-template-columns:1fr}}
+.book{background:linear-gradient(160deg,rgba(24,35,56,.95),rgba(12,18,30,.98));border:1px solid rgba(197,155,72,.45);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .2s,border-color .2s}
+.book:hover{transform:translateY(-3px);border-color:#f7d78b}
+.tag{font-size:11px;color:#dfb868;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:6px}
+.btitle{font-size:19px;color:#f7d78b;margin:0 0 8px;font-weight:normal}
+.bdesc{font-size:14px;color:#dcd2c0;line-height:1.55;margin-bottom:14px}
+.btn{background:linear-gradient(135deg,#e3bd6b,#a87c2d);color:#0b1220;border:none;padding:9px 18px;border-radius:20px;font-weight:bold;font-size:13.5px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.manifesto{margin-top:26px;background:rgba(212,175,95,.07);border:1px solid rgba(197,155,72,.35);border-radius:18px;padding:18px 20px;font-size:14px;line-height:1.65;color:#e3d8c5}
+.reader{position:fixed;inset:0;background:#090e17;z-index:99;display:flex;flex-direction:column}
+.rbar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#11192a;border-bottom:1px solid #c59b48}
+iframe{flex:1;width:100%;border:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var H='https://mrtvhtn.github.'+'io/',LANG='fr',UNLOCKED=false,PASS='MARTA',ACTIVE=null;
+function el(t,c,h,s){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;if(s)e.style.cssText=s;return e;}
+var BOOKS=[
+  { id:'marganita', tag:'Manuscrit Syriaque • IIIe siècle', tagRu:'Сирийский манускрипт • III век',
+    title:'Le Chant de la Perle (Édition Musée)', titleRu:'Песнь о Жемчужине (Музейный свиток)',
+    desc:'Le manuscrit d’Édesse avec texte syriaque Estrangelo, voix authentique, accompagnement musical et dialogue avec le Gardien du Parchemin.',
+    descRu:'Подлинный Эдесский свиток с письмом Эстрангело, живым голосом, авторской музыкой и беседой с Хранителем Свитка.',
+    url:H+'marganita/' },
+  { id:'leonardo', tag:'Renaissance & Musées • Italien / Russe', tagRu:'Возрождение и музеи • Итальянский / Русский',
+    title:'I Codici di Leonardo da Vinci', titleRu:'Кодексы Леонардо да Винчи',
+    desc:'Carnets de Milan, Turin, Windsor et Madrid, écriture en miroir, Galerie de la Renaissance, fables musicales et mentorat vivant avec Léonard.',
+    descRu:'Рукописи из музеев Милана, Турина, Виндзора и Мадрида, зеркальный почерк, Галерея Возрождения, музыкальные притчи и диалог с Леонардо.',
+    url:H+'leonardo-codex/' },
+  { id:'prince', tag:'Littérature & Langue • Français / Russe', tagRu:'Литература и живая речь • Французский / Русский',
+    title:'Le Petit Prince • Salon de Lecture', titleRu:'Маленький принц • Салон живого чтения',
+    desc:'Lecture bilingue intégrale avec phonétique, dictionnaire d’or et conversation guidée en français avec Antoine.',
+    descRu:'Полное двуязычное чтение с фонетическим разбором, золотым словарём и беседой на красивом французском с Антуаном.',
+    url:H+'petite-prince/' },
+  { id:'perle', tag:'Poésie & Philosophie • Français / Russe', tagRu:'Поэзия и философия • Французский / Русский',
+    title:'Le Chant de la Perle (Édition Bilingue)', titleRu:'Песнь о Жемчужине (Французско-русский кодекс)',
+    desc:'Les 105 vers du poème antique en français littéraire et russe avec herméneutique des symboles et voix de baryton.',
+    descRu:'Все 105 стихов древней поэмы на литературном французском и русском языках с раскрытием тайных смыслов.',
+    url:H+'chant-perle/' },
+  { id:'skazka', tag:'Conte Interactif • Culture des Steppes', tagRu:'Интерактивная сказка • Культура Степи',
+    title:'Le Conte de la Steppe (16 Étapes)', titleRu:'Сказка Степи • 16 уроков-путешествий',
+    desc:'Voyage éducatif illustré pour enfants à travers 16 étapes culturelles avec personnages parlants et parchemin nominatif final.',
+    descRu:'Красочное путешествие по 16 остановкам калмыцкой культуры со сказочными героями и именным Свитком в финале.',
+    url:H+'kalmyk-skazka/' }
+];
+var qBook=new URLSearchParams(window.location.search).get('book');
+if(qBook){var found=BOOKS.filter(function(b){return b.id===qBook;})[0];if(found){ACTIVE=found;}}
