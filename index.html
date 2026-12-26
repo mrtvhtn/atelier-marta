@@ -1,48 +1,41 @@
-var BOOKS=[
-  { id:'marganita', ready:true, tag:'Manuscrit Syriaque • IIIe siècle', tagRu:'Сирийский манускрипт • III век',
-    title:'Le Chant de la Perle (Édition Musée)', titleRu:'Песнь о Жемчужине (Музейный свиток)',
-    desc:'Le manuscrit d’Édesse avec texte syriaque Estrangelo, voix authentique, accompagnement musical et dialogue avec le Gardien du Parchemin.',
-    descRu:'Подлинный Эдесский свиток с письмом Эстрангело, живым голосом, авторской музыкой и беседой с Хранителем Свитка.',
-    url:H+'marganita/' },
-  { id:'leonardo', ready:true, tag:'Renaissance & Musées • Italien / Russe', tagRu:'Возрождение и музеи • Итальянский / Русский',
-    title:'I Codici di Leonardo da Vinci', titleRu:'Кодексы Леонардо да Винчи',
-    desc:'Carnets de Milan, Turin, Windsor et Madrid, écriture en miroir, Galerie de la Renaissance, fables musicales et mentorat vivant avec Léonard.',
-    descRu:'Рукописи из музеев Милана, Турина, Виндзора и Мадрида, зеркальный почерк, Галерея Возрождения, музыкальные притчи и диалог с Леонардо.',
-    url:H+'leonardo-codex/' },
-  { id:'prince', ready:true, tag:'Littérature & Langue • Français / Russe', tagRu:'Литература и живая речь • Французский / Русский',
-    title:'Le Petit Prince • Salon de Lecture', titleRu:'Маленький принц • Салон живого чтения',
-    desc:'Lecture bilingue intégrale avec phonétique, dictionnaire d’or et conversation guidée en français avec Antoine.',
-    descRu:'Полное двуязычное чтение с фонетическим разбором, золотым словарём и беседой на красивом французском с Антуаном.',
-    url:H+'petite-prince/' },
-  { id:'perle', ready:true, tag:'Poésie & Philosophie • Français / Russe', tagRu:'Поэзия и философия • Французский / Русский',
-    title:'Le Chant de la Perle (Édition Bilingue)', titleRu:'Песнь о Жемчужине (Французско-русский кодекс)',
-    desc:'Les 105 vers du poème antique en français littéraire et russe avec herméneutique des symboles et voix de baryton.',
-    descRu:'Все 105 стихов древней поэмы на литературном французском и русском языках с раскрытием тайных смыслов.',
-    url:H+'chant-perle/' },
-  { id:'etiquette', ready:false, tag:'Protocole & Savoir-Vivre • Programme d’Auteur', tagRu:'Этикет и дипломатический протокол • Авторский курс',
-    title:'Le Code du Savoir-Vivre International', titleRu:'Кодекс Международного Этикета и Savoir-Vivre',
-    desc:'Programme pédagogique pluriannuel sur les standards internationaux de l’étiquette, l’art de la conversation et la dignité humaine.',
-    descRu:'Многолетняя авторская программа по международным стандартам этикета, дипломатическому протоколу и искусству общения.' },
-  { id:'suisse', ready:false, tag:'Philosophie & Harmonie • Édition Helvétique', tagRu:'Философия гармонии • Швейцарская тетрадь',
-    title:'Carnets Helvétiques : L’Art du Temps', titleRu:'Швейцарские тетради: Искусство Времени',
-    desc:'Réflexions bilingues sur la précision, la paix intérieure, la nature alpine et la culture européenne du dialogue.',
-    descRu:'Двуязычные размышления о точности, внутренней тишине, гармонии природы и европейской культуре диалога.' },
-  { id:'michelangelo', ready:false, tag:'Poésie & Sculpture • Italien / Russe', tagRu:'Поэзия и скульптура • Итальянский / Русский',
-    title:'Les Sonnets de Michel-Ange', titleRu:'Сонеты и письма Микеланджело Буонарроти',
-    desc:'La naissance de la forme hors du marbre, les poèmes philosophiques de la Renaissance et l’entretien avec le Maître.',
-    descRu:'Рождение формы из мрамора, философские сонеты эпохи Возрождения и беседа с великим ваятелем.' },
-  { id:'harmonia', ready:false, tag:'Musique & Sphères • Essais Philosophiques', tagRu:'Музыка и гармония сфер • Философские эссе',
-    title:'L’Harmonie des Sphères & La Musique', titleRu:'Гармония сфер и философия музыки',
-    desc:'De Pythagore et Jean-Sébastien Bach aux compositions contemporaines : comment le son élève et structure l’esprit.',
-    descRu:'От Пифагора и Иоганна Себастьяна Баха до современных произведений: как звук возвышает и упорядочивает душу.' }
-];
-  var act=el('div','','','display:flex;gap:8px;flex-wrap:wrap');
-  if(b.ready){
-    var ob=el('button','btn',LANG==='fr'?'Ouvrir le Livre →':'Открыть книгу →');ob.onclick=function(){ACTIVE=b;render();};
-    var cb=el('button','pill',LANG==='fr'?'🔗 Lien privé':'🔗 Ссылка на книгу');cb.onclick=function(){copyLink(b);};
-    act.appendChild(ob);act.appendChild(cb);
-  }else{
-    act.appendChild(el('span','pill',LANG==='fr'?'✦ Bientôt dans le Salon':'✦ Скоро в Салоне','opacity:.75;cursor:default'));
-  }
-  card.appendChild(act);
-  sh.appendChild(card);
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Atelier de Marta • Bibliothèque Vivante</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#1a2639,#090e17 82%);color:#f4ede0;font-family:Georgia,serif;min-height:100vh}
+.wrap{max-width:840px;margin:0 auto;padding:20px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(212,175,95,.3);padding-bottom:12px;margin-bottom:22px;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(212,175,95,.14);border:1px solid #c59b48;color:#f7d78b;padding:5px 11px;border-radius:20px;font-size:12px;cursor:pointer;font-family:Georgia,serif;text-decoration:none;display:inline-block}
+.pill.on{background:#c59b48;color:#0b1220;font-weight:bold}
+.crest{text-align:center;color:#c59b48;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;margin-bottom:6px}
+h1{text-align:center;color:#f7d78b;font-weight:normal;font-size:29px;margin:4px 0 8px;letter-spacing:.5px}
+.lead{text-align:center;max-width:650px;margin:0 auto 24px;color:#d6cbb8;font-size:15.5px;line-height:1.65}
+.gate{max-width:470px;margin:30px auto;background:rgba(16,24,40,.9);border:1.5px solid #c59b48;border-radius:20px;padding:24px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.shelf{grid-template-columns:1fr}}
+.book{background:linear-gradient(160deg,rgba(24,35,56,.95),rgba(12,18,30,.98));border:1px solid rgba(197,155,72,.45);border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:transform .2s,border-color .2s}
+.book:hover{transform:translateY(-3px);border-color:#f7d78b}
+.tag{font-size:11px;color:#dfb868;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:6px}
+.btitle{font-size:19px;color:#f7d78b;margin:0 0 8px;font-weight:normal}
+.bdesc{font-size:14px;color:#dcd2c0;line-height:1.55;margin-bottom:14px}
+.btn{background:linear-gradient(135deg,#e3bd6b,#a87c2d);color:#0b1220;border:none;padding:9px 18px;border-radius:20px;font-weight:bold;font-size:13.5px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.manifesto{margin-top:26px;background:rgba(212,175,95,.07);border:1px solid rgba(197,155,72,.35);border-radius:18px;padding:18px 20px;font-size:14px;line-height:1.65;color:#e3d8c5}
+.reader{position:fixed;inset:0;background:#090e17;z-index:99;display:flex;flex-direction:column}
+.rbar{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#11192a;border-bottom:1px solid #c59b48}
+iframe{flex:1;width:100%;border:none}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var H='https://mrtvhtn.github.'+'io/',LANG='fr',UNLOCKED=false,PASS='MARTA',ACTIVE=null;
+function el(t,c,h,s){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;if(s)e.style.cssText=s;return e;}
+var UI={
+  fr:{gateSub:'Bibliothèque Privée • Accès sur Invitation',gateTxt:'Espace éducatif et culturel de Livres Vivants : dialogue avec les maîtres, langues, musique et savoir-vivre.',ph:'Code d’invitation (MARTA)...',enter:'Entrer dans le Salon',err:'Code d’invitation incorrect',guest:'Accès Curateur / Démonstration',crest:'Collection Privée de Livres Vivants • Marta Vakhtina',h1:'Bibliothèque Vivante • Atelier de Marta',lead:'Une nouvelle forme d’éducation humaniste où chaque livre devient une rencontre vivante : lecture bilingue, musique originale, patrimoine muséal et dialogue socratique avec de grands mentors.',open:'Ouvrir le Livre →',link:'🔗 Lien privé',soon:'✦ Bientôt dans le Salon',back:'← Retour au Salon',copied:'Lien privé copié : ',mHead:'Philosophie du Projet • Savoir-Vivre & Culture : ',mBody:'Conçu par la compositrice et pédagogue Marta Vakhtina, ce salon réunit l’apprentissage des langues, les standards internationaux de l’étiquette et l’art vivant pour éveiller la curiosité et la dignité de chaque lecteur.'},
+  ar:{gateSub:'مكتبة خاصة • الدخول بدعوة حصرية',gateTxt:'فضاء ثقافي وتعليمي للكتب الحيّة: حوار مع كبار الحكماء والفنانين، اللغات، الموسيقى الأصلية وفن الإتيكيت.',ph:'رمز الدعوة (MARTA)...',enter:'دخول الصالون',err:'رمز الدعوة غير صحيح',guest:'دخول أمناء المتاحف والشركاء',crest:'مجموعة خاصة من الكتب الحيّة • مارتا فاختينا',h1:'المكتبة الحيّة • أتيليه مارتا',lead:'نموذج جديد للتعليم الإنساني حيث يصبح كل كتاب لقاءً حياً: قراءة ثنائية اللغة، موسيقى أصلية، تراث متحفي وحوار فلسفي ملهم مع كبار المعلمين.',open:'افتح الكتاب الحيّ ←',link:'🔗 رابط خاص',soon:'✦ قريباً في الصالون',back:'العودة إلى الصالون ←',copied:'تم نسخ الرابط الخاص للكتاب: ',mHead:'فلسفة المشروع • الإتيكيت والثقافة : ',mBody:'ابتكرت المؤلفة الموسيقية والتربوية مارتا فاختينا هذا الصالون ليجمع بين إتقان اللغات والمعايير الدولية للإتيكيت والفن الحيّ لإيقاظ الفضول وكرامة الإنسان.'},
+  it:{gateSub:'Biblioteca Privata • Accesso su Invito',gateTxt:'Spazio educativo e culturale di Libri Viventi: dialogo con i maestri, lingue, musica originale e savoir-vivre.',ph:'Codice d’invito (MARTA)...',enter:'Entrare nel Salotto',err:'Codice d’invito non valido',guest:'Accesso Curatori / Dimostrazione',crest:'Collezione Privata di Libri Viventi • Marta Vakhtina',h1:'Biblioteca Vivente • Atelier de Marta',lead:'Una nuova forma di educazione umanistica in cui ogni libro diventa un incontro vivo: lettura bilingue, musica d’autore, patrimonio museale e dialogo socratico.',open:'Apri il Libro →',link:'🔗 Link privato',soon:'✦ Prossimamente nel Salotto',back:'← Torna al Salotto',copied:'Link privato copiato: ',mHead:'Filosofia del Progetto • Savoir-Vivre & Cultura: ',mBody:'Ideato dalla compositrice e pedagoga Marta Vakhtina, questo salotto unisce lo studio delle lingue, gli standard internazionali di etichetta e l’arte vivente.'},
+  en:{gateSub:'Private Library • Access by Invitation',gateTxt:'Educational and cultural space of Living Books: dialogue with great mentors, languages, original music and savoir-vivre.',ph:'Invitation code (MARTA)...',enter:'Enter the Salon',err:'Invalid invitation code',guest:'Curator Access / Demonstration',crest:'Private Collection of Living Books • Marta Vakhtina',h1:'Living Library • Atelier de Marta',lead:'A new form of humanistic education where every book becomes a living encounter: bilingual reading, original music, museum heritage and Socratic dialogue.',open:'Open Living Book →',link:'🔗 Private Link',soon:'✦ Coming Soon to the Salon',back:'← Back to Salon',copied:'Private link copied: ',mHead:'Project Philosophy • Savoir-Vivre & Culture: ',mBody:'Created by composer and pedagogue Marta Vakhtina, this salon unites language mastery, international etiquette standards and living art.'},
+  ru:{gateSub:'Закрытый интеллектуальный салон • Вход по приглашению',gateTxt:'Образовательное и культурное пространство «Живых книг»: диалог с мастерами, языки, авторская музыка и культура этикета.',ph:'Код приглашения (MARTA)...',enter:'Войти в Салон',err:'Неверный код приглашения',guest:'Гостевой доступ для кураторов и партнёров',crest:'Авторская коллекция «Живых книг» • Марта Вахтина',h1:'Живая Библиотека • Ателье Марты',lead:'Новый формат гуманитарного образования, где каждая книга становится живой встречей: двуязычное чтение, авторская музыка, музейное наследие и сократический диалог с великими наставниками.',open:'Открыть книгу →',link:'🔗 Ссылка на книгу',soon:'✦ Скоро в Салоне',back:'← В Салон',copied:'Персональная ссылка на книгу скопирована: ',mHead:'Философия проекта • Этикет и Культура: ',mBody:'Созданный композитором и педагогом Мартой Вахтиной, этот салон объединяет изучение языков, международные стандарты этикета и живое искусство, пробуждая любознательность и достоинство каждого читателя.'}
+};
