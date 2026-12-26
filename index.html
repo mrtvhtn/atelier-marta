@@ -36,3 +36,13 @@ var BOOKS=[
     desc:'De Pythagore et Jean-Sébastien Bach aux compositions contemporaines : comment le son élève et structure l’esprit.',
     descRu:'От Пифагора и Иоганна Себастьяна Баха до современных произведений: как звук возвышает и упорядочивает душу.' }
 ];
+  var act=el('div','','','display:flex;gap:8px;flex-wrap:wrap');
+  if(b.ready){
+    var ob=el('button','btn',LANG==='fr'?'Ouvrir le Livre →':'Открыть книгу →');ob.onclick=function(){ACTIVE=b;render();};
+    var cb=el('button','pill',LANG==='fr'?'🔗 Lien privé':'🔗 Ссылка на книгу');cb.onclick=function(){copyLink(b);};
+    act.appendChild(ob);act.appendChild(cb);
+  }else{
+    act.appendChild(el('span','pill',LANG==='fr'?'✦ Bientôt dans le Salon':'✦ Скоро в Салоне','opacity:.75;cursor:default'));
+  }
+  card.appendChild(act);
+  sh.appendChild(card);
