@@ -41,3 +41,6 @@ app.appendChild(el('div','crest',U.crest));app.appendChild(el('h1','',U.h1));app
 var sh=el('div','shelf');(GUEST_SCOPE==='ALL'?BOOKS:BOOKS.filter(function(b){return b.id===GUEST_SCOPE;})).forEach(function(b){var card=el('div','book'),topb=el('div');topb.appendChild(el('div','tag',b.g[LANG]));topb.appendChild(el('h2','btitle',b.t[LANG]));topb.appendChild(el('p','bdesc',b.d[LANG]));card.appendChild(topb);var act=el('div','','','display:flex;gap:8px;flex-wrap:wrap');if(b.ready){var ob=el('button','btn',U.open);ob.onclick=function(){if(IS_ADMIN){ACTIVE=b;}else{LOCKED_BOOK=b;}render();};act.appendChild(ob);if(IS_ADMIN){var cb=el('button','pill',U.link);cb.onclick=function(){copyLink(b);};act.appendChild(cb);}}else{act.appendChild(el('span','pill',U.soon,'opacity:.75;cursor:default'));}card.appendChild(act);sh.appendChild(card);});app.appendChild(sh);
 var mn=el('div','manifesto');mn.appendChild(el('b','',U.mHead,'color:#f7d78b'));mn.appendChild(el('span','',U.mBody));app.appendChild(mn);}
 render();
+</script>
+</body>
+</html>
