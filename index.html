@@ -36,3 +36,32 @@ var AI_URL='https://atelier-books.'+'mrtvhtn.workers.dev',TAB=0,CH=0,MIRROR=fals
 var LNAMES={ru:'русский',fr:'французский',en:'английский',it:'итальянский',he:'иврит'};
 function el(t,c,h,s){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;if(s)e.style.cssText=s;return e;}
 function trBox(txt,cls){var box=el('div',cls,txt);if(TLANG==='he')box.dir='rtl';if(TLANG==='ru')return box;var k=TLANG+':'+txt;if(TCACHE[k]){box.innerHTML=TCACHE[k];return box;}box.style.opacity='.65';fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Переведи точно и литературно на '+LNAMES[TLANG]+' язык следующий фрагмент (выведи только сам перевод без кавычек и пояснений):\n'+txt})}).then(function(r){return r.json();}).then(function(d){var res=(d.reply||txt).replace(/\*\*/g,'').trim();TCACHE[k]=res;box.innerHTML=res;box.style.opacity='1';}).catch(function(){box.style.opacity='1';});return box;}
+var VIOLA_NOTES=[
+  {n:'Do',it:'Do',f:261.63},{n:'Re',it:'Re',f:293.66},{n:'Mi',it:'Mi',f:329.63},
+  {n:'Fa',it:'Fa',f:349.23},{n:'Sol',it:'Sol',f:392.00},{n:'La',it:'La',f:440.00},
+  {n:'Si',it:'Si',f:493.88},{n:'Do²',it:'Do',f:523.25}
+];
+function playViola(freq,idx){
+  try{
+    if(!VCTX)VCTX=new(window.AudioContext||window.webkitAudioContext)();
+    if(VCTX.state==='suspended')VCTX.resume();
+    var now=VCTX.currentTime,o1=VCTX.createOscillator(),o2=VCTX.createOscillator(),fl=VCTX.createBiquadFilter(),g=VCTX.createGain();
+    o1.type='sawtooth';o2.type='triangle';o1.frequency.setValueAtTime(freq,now);o2.frequency.setValueAtTime(freq*1.003,now);
+    fl.type='lowpass';fl.frequency.setValueAtTime(1150,now);
+    g.gain.setValueAtTime(0.001,now);g.gain.linearRampToValueAtTime(0.16,now+0.14);g.gain.exponentialRampToValueAtTime(0.0008,now+1.35);
+    o1.connect(fl);o2.connect(fl);fl.connect(g);g.connect(VCTX.destination);
+    o1.start(now);o2.start(now);o1.stop(now+1.4);o2.stop(now+1.4);
+    var kEl=document.getElementById('vk'+idx);if(kEl){kEl.classList.add('lit');setTimeout(function(){kEl.classList.remove('lit');},380);}
+  }catch(e){}
+}
+function playMediciAir(){
+  var seq=[[4,0],[4,420],[5,840],[4,1260],[7,1700],[6,2250],[4,2900],[4,3320],[5,3740],[4,4160],[6,4600],[5,5150]];
+  seq.forEach(function(st){setTimeout(function(){playViola(VIOLA_NOTES[st[0]].f,st[0]);},st[1]);});
+}
+var CHAT=[{role:'bot',it:'Benvenuto nel mio studio, Platon ! Sono Leonardo da Vinci.',ru:'Добро пожаловать в мою мастерскую, Платон! Я Леонардо да Винчи. Спрашивай меня о чём угодно — о Солнце и звёздах, науке и искусстве, международном этикете, законах современного мира или музеях. Я отвечу честно, опираясь на точные знания — и сам с интересом задам тебе вопрос!'}];
+var CHIPS=['Расскажи о Солнце и звёздах','Правила международного этикета','Что такое современный шоу-бизнес?','Как устроена твоя Viola Organista?'];
+function speakIt(t){if(!window.speechSynthesis)return;window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t||'').replace(/<[^>]+>/g,'').replace(/[*#_`~]/g,''));u.lang='it-IT';var vs=window.speechSynthesis.getVoices().filter(function(v){return v.lang.indexOf('it')!==-1;});var m=vs.filter(function(v){return /Luca|Marco|Giorgio|Cosimo|Male|Uomo/i.test(v.name);})[0]||vs[vs.length-1]||vs[0];if(m)u.voice=m;u.rate=0.85;u.pitch=0.74;window.speechSynthesis.speak(u);}
+function showWord(id){var w=WORDS[id],box=document.getElementById('wcard');if(!w||!box)return;box.style.display='block';box.innerHTML='';var top=el('div','','','display:flex;justify-content:space-between;align-items:center');top.appendChild(el('b','',w.it,'color:#f7d78b;font-size:17px'));var b=el('button','pill','🔊 Слушать');b.onclick=function(){speakIt(w.it);};top.appendChild(b);box.appendChild(top);box.appendChild(el('div','',w.tr,'color:#a8e6cf;font-size:13px;margin:4px 0'));box.appendChild(trBox(w.note,''));box.appendChild(el('div','','✨ '+w.ex,'font-size:13px;color:#dfb868;font-style:italic;margin-top:6px'));speakIt(w.it);}
+document.addEventListener('click',function(e){var wid=e.target.getAttribute('data-w');if(wid)showWord(wid);});
+function micIt(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition,st=document.getElementById('fstat');if(!SR){if(st)st.textContent='Откройте в Chrome или Safari';return;}var r=new SR();r.lang='it-IT';if(st)st.textContent='🎙 Леонардо слушает Платона...';r.onresult=function(e){if(st)st.textContent='';sendMsg(e.results[0][0].transcript);};r.onerror=function(){var r2=new SR();r2.lang='ru-RU';r2.onresult=function(e){if(st)st.textContent='';sendMsg(e.results[0][0].transcript);};r2.start();};r.start();}
+function sendMsg(p){var inp=document.getElementById('finp'),q=(p||(inp?inp.value:'')).trim();if(!q)return;if(inp)inp.value='';CHAT.push({role:'user',text:q});var hist=CHAT.slice(-6).map(function(m){return m.role==='user'?('Платон: '+m.text):('Леонардо: '+m.ru);}).join('\n');CHAT.push({role:'bot',it:'Un momento, Platon...',ru:'Леонардо размышляет...'});render();var pr='Ты — Леонардо да Винчи в книжном салоне Atelier de Marta, мудрый наставник-энциклопедист для подростка по имени Платон, живущий в XXI веке и опирающийся исключительно на достоверные, проверенные научные, исторические и музейные источники. Если Платон спрашивает о современном шоу-бизнесе, поп-индустрии, соцсетях или массовой культуре — отвечай честно и без прикрас. Если он спрашивает об этикете — опирайся строго на классические международные стандарты. Помни историю беседы:\n'+hist+'\n\nПродолжи связный диалог от первого лица, обращаясь к Платону по имени: начни с 1–2 фраз на итальянском языке (языке оригинала), затем дай основной, глубокий и мудрый ответ на '+LNAMES[TLANG]+' языке (без звёздочек). В самом конце каждого ответа обязательно задавай Платону один глубокий, интригующий вопрос по теме разговора.';fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:pr})}).then(function(r){return r.json();}).then(function(d){CHAT.pop();var ans=(d.reply||'Saper vedere, Platon !').replace(/\*\*/g,''),fl=ans.split('\n')[0]||'Bene, Platon !';CHAT.push({role:'bot',it:fl,ru:ans});render();speakIt(fl);}).catch(function(){CHAT.pop();CHAT.push({role:'bot',it:'Il Sole non si muove, Platon.',ru:'«Солнце не движется», Платон — так я записал в своих тетрадях!'});render();speakIt('Il Sole non si muove, Platon.');});}
