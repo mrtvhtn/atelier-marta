@@ -20,7 +20,7 @@ h1{text-align:center;color:#f7d78b;font-weight:normal;font-size:29px;margin:4px 
 <body>
 <div class="wrap" id="app"></div>
 <script src="salon_data.js"></script>
-<script src="book_forge.js?v=2"></script>
+<script src="book_forge.js?v=3"></script>
 <script>
 function el(t,c,h,s){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;if(s)e.style.cssText=s;return e;}
 var qBook=new URLSearchParams(window.location.search).get('book');if(qBook){var f0=BOOKS.filter(function(b){return b.id===qBook&&b.ready;});if(f0.length)LOCKED_BOOK=f0[0];}
